@@ -87,7 +87,9 @@ SELECT sqlite_version() AS engine_version,
 
 ### 桌面应用
 
-安装 Node.js 18 或更高版本及 npm、[通过 rustup 安装的 Rust](https://rustup.rs/)，以及对应平台的 [Tauri 2 前置依赖](https://v2.tauri.app/start/prerequisites/)。Windows 构建需要 MSVC C++ 构建工具和 WebView2；macOS 需要安装 Xcode 命令行工具。
+安装 Node.js 18 或更高版本及 npm、[通过 rustup 安装的 Rust](https://rustup.rs/)，以及对应平台的 [Tauri 2 前置依赖](https://v2.tauri.app/start/prerequisites/)。Windows 构建需要 MSVC C++ 构建工具和 WebView2。macOS 需要安装 Xcode 命令行工具。
+
+在 Windows 上编译内置的 OpenSSL 还需要原生 Perl，例如 [Strawberry Perl](https://strawberryperl.com/)。请将 `perl.exe` 所在目录加入 `PATH`，或将 `OPENSSL_SRC_PERL` 设为该文件的完整路径。
 
 在仓库根目录执行以下命令。
 
@@ -178,7 +180,7 @@ Xboard 默认要求确认。你可以分别允许自然语言查询、修正后�
 
 ```sh
 npm run typecheck
-cargo test --locked --lib --manifest-path src-tauri/Cargo.toml
+cargo test --locked --lib --test windows_ssh_kex --manifest-path src-tauri/Cargo.toml
 node scripts/p0-regression.mjs
 node scripts/p1-regression.mjs
 npm --prefix xboard-web run build

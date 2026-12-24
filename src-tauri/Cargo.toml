@@ -44,9 +44,9 @@ bytes = "1.12.2"
 time = "0.3.55"
 libc = "0.2"
 
-# Windows 用系统 WinCNG，避免 vendored OpenSSL 编译需要 Perl
+# Windows 上启用 Curve25519 和 ECDH，构建时需要 Perl。
 [target.'cfg(windows)'.dependencies]
-ssh2 = "0.9"
+ssh2 = { version = "0.9", features = ["openssl-on-win32", "vendored-openssl"] }
 
 [target.'cfg(not(windows))'.dependencies]
 ssh2 = { version = "0.9", features = ["vendored-openssl"] }

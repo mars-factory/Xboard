@@ -89,6 +89,8 @@ The result shows how the grid distinguishes a missing value from an empty string
 
 Install Node.js 18 or later with npm, [Rust via rustup](https://rustup.rs/), and the [Tauri 2 prerequisites](https://v2.tauri.app/start/prerequisites/) for your platform. Windows builds require the MSVC C++ build tools and WebView2. On macOS, install the Xcode command line tools.
 
+On Windows, building the bundled OpenSSL also requires a native Perl distribution such as [Strawberry Perl](https://strawberryperl.com/). Put `perl.exe` on `PATH` or set `OPENSSL_SRC_PERL` to its full path.
+
 Run these commands from the repository root.
 
 ```sh
@@ -178,7 +180,7 @@ Install npm dependencies in both projects first. The P1 checks also use Python 3
 
 ```sh
 npm run typecheck
-cargo test --locked --lib --manifest-path src-tauri/Cargo.toml
+cargo test --locked --lib --test windows_ssh_kex --manifest-path src-tauri/Cargo.toml
 node scripts/p0-regression.mjs
 node scripts/p1-regression.mjs
 npm --prefix xboard-web run build
